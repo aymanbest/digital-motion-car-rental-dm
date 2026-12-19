@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Digital Motion demonstration website -->
+    <meta name="robots" content="noindex, nofollow" data-dm-demo>
+    <script src="dm/dm-config.js?v=e681c21d7a"></script>
+    <script src="dm/dm-demo.js?v=e681c21d7a"></script>
+    <link rel="icon" href="dm/favicon.ico" sizes="48x48" data-dm-demo>
+    <link rel="icon" href="dm/icon.png" sizes="192x192" type="image/png" data-dm-demo>
+    <link rel="apple-touch-icon" href="dm/apple-icon.png" sizes="180x180" data-dm-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rouli Cars — démo location de voitures · Demo by Digital Motion</title>
+<meta name="claude:search" content="Demo car rental website for a fictional Moroccan rental company called Rouli Cars. Booking widget with pickup branch, return option and dates, vehicle categories with seats, bags, gearbox and daily price, airport branches, advantages and FAQ, like an international car rental site. Red and charcoal colours, French copy, prices in dirhams.">
+<style>
+@font-face{font-family:"Sora";src:url(fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--p:#dc2626;--p2:#b91c1c;--d:#1c1c1f;--ink:#1c1c1f;--mut:#66666e;--line:#e6e6ea;--bg:#fff;--soft:#f4f4f6}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme]{color-scheme:light}
+button{-webkit-appearance:none;appearance:none;color:inherit;background-color:transparent}
+input,select,textarea{color:inherit;-webkit-text-fill-color:currentColor}
+a:has(>div),a:has(>img),a:has(>h3){display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;line-height:1.08}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:13px 22px;font-weight:700;cursor:pointer;display:inline-block}
+.dm{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dm">Site de démonstration · loueur fictif · réalisé par Digital Motion</div>
+
+<style>
+header{background:var(--d);color:#fff;position:sticky;top:0;z-index:9}
+header .w{display:flex;align-items:center;gap:22px;padding-block:14px}
+.logo{font:800 26px Sora;margin-right:auto}.logo i{color:var(--p);font-style:normal}
+header nav{display:flex;gap:20px;font-weight:600;font-size:15px}
+@media(max-width:820px){header nav{display:none}}
+.hero{position:relative;color:#fff;padding-block:56px 40px;min-height:540px}
+.hero>img{position:absolute;inset:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,28,31,.92) 35%,rgba(28,28,31,.25));z-index:1}
+.hero .w{position:relative;z-index:2}
+.hero h1{font-size:clamp(34px,5vw,60px);max-width:640px}
+.hero p{font-size:18px;color:#d4d4d8;max-width:520px}
+.bk{background:#fff;color:var(--ink);border-radius:14px;padding:18px;margin-top:22px;max-width:1040px}
+.bk .tg{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:15px}
+.bk .tg input{width:20px;height:20px;accent-color:var(--p)}
+.bf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.bf label{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mut);display:grid}
+.bf input,.bf select{border:0;padding:2px 0;background:transparent;color:var(--ink);font-size:16px;width:100%}
+.bf #retl.off{display:none}
+@media(max-width:900px){.bf{grid-template-columns:1fr 1fr}.bf label:first-child{grid-column:1/-1}.bf .btn{grid-column:1/-1}}
+</style>
+<header><div class="w"><a class="logo" href="#">rouli<i>.</i>cars</a><nav><a href="#fleet">Véhicules</a><a href="#agences">Agences</a><a href="#">Longue durée</a><a href="#">Entreprises</a><a href="#faq">Aide</a></nav><a class="btn" href="#"><span class="hdr-cta-l">Gérer ma réservation</span><span class="hdr-cta-s">Ma réservation</span></a></div></header>
+<section class="hero"><img src="img/car2.jpg" alt="Berline noire sur l'autoroute"><div class="w"><h1>Location de voiture au Maroc</h1><p>12 agences dans les aéroports et les gares, kilométrage illimité et annulation gratuite jusqu'à 24 h avant.</p>
+<div class="bk"><label class="tg"><input type="checkbox" id="diff"> Restituer dans une autre agence</label>
+<form class="bf" id="bf"><label>Agence de départ<select id="dep"></select></label><label id="retl" class="off">Agence de retour<select id="ret"></select></label><label>Départ<input type="datetime-local" id="d1"></label><label>Retour<input type="datetime-local" id="d2"></label><button class="btn">Afficher les offres</button></form></div></div></section>
+
+<style>
+.sec{padding-block:56px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(26px,3.4vw,40px)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.cats button.on{background:var(--d);color:#fff;border-color:var(--d)}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.car{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.car .ct{font-size:13px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.5px}
+.car h3{font-size:19px}.car .sim{color:var(--mut);font-size:13px}
+.car .ph{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--soft)}
+.car .sp{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.car .sp b{color:var(--ink)}
+.car .pr{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.car .pr b{font-size:24px}.car .pr small{color:var(--mut);display:block;font-size:12px}
+@media(max-width:960px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
+</style>
+<section class="sec w" id="fleet"><div class="sh"><div><h2>Notre flotte</h2><p style="margin:6px 0 0;color:var(--mut)" id="dur">Prix par jour, assurance de base incluse. Tarifs d'exemple.</p></div></div><div class="cats" id="cats"></div><div class="fg" id="fg"></div></section>
+
+<style>
+.ag{background:var(--soft)}
+.agg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.agc{background:#fff;border-radius:12px;padding:16px}
+.agc b{display:block}.agc span{color:var(--mut);font-size:14px}
+.agc i{font-style:normal;font-size:12px;background:#fee2e2;color:var(--p2);border-radius:6px;padding:2px 8px;font-weight:700;display:inline-block;margin-top:8px}
+@media(max-width:860px){.agg{grid-template-columns:1fr 1fr}}
+.adv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.adv .im{border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.adv ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.adv li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.adv li::before{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:800}
+@media(max-width:800px){.adv{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--mut);margin:8px 0 0}
+footer{background:var(--d);color:#a1a1aa;padding-block:30px;font-size:14px}
+footer .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}
+@media(max-width:700px){footer .c{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--d);color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.hdr-cta-s{display:none}@media(max-width:640px){.hdr-cta-l{display:none}.hdr-cta-s{display:inline}.bf{grid-template-columns:1fr!important}}</style>
+<section class="sec ag" id="agences"><div class="w"><div class="sh"><h2>Nos agences</h2><span style="color:var(--mut)">Adresses et horaires d'exemple</span></div><div class="agg" id="agg"></div></div></section>
+<section class="sec w adv"><div class="im"><img src="img/car1.jpg" alt="Voiture de sport grise"></div><div><h2 style="font-size:clamp(26px,3.4vw,40px)">Pourquoi louer chez Rouli</h2><ul><li><span><b>Kilométrage illimité</b><br><span style="color:var(--mut)">Roulez de Tanger à Dakhla sans compter.</span></span></li><li><span><b>Livraison à l'hôtel</b><br><span style="color:var(--mut)">Votre voiture vous attend à l'adresse de votre choix.</span></span></li><li><span><b>Caution réduite</b><br><span style="color:var(--mut)">Dès 3 000 DH avec l'assurance tous risques.</span></span></li><li><span><b>Assistance 24h/24</b><br><span style="color:var(--mut)">Dépannage et véhicule de remplacement partout au Maroc.</span></span></li></ul></div></section>
+<section class="sec w" id="faq" style="padding-top:0"><h2 style="font-size:clamp(26px,3.4vw,40px);margin-bottom:10px">Questions fréquentes</h2><details><summary>Quels documents dois-je présenter ?</summary><p>Permis de conduire valide depuis 2 ans, pièce d'identité ou passeport, et une carte bancaire au nom du conducteur pour la caution.</p></details><details><summary>Puis-je payer en espèces ?</summary><p>Oui, la location se paie en espèces ou par carte en agence ; la caution est prise par carte bancaire.</p></details><details><summary>Quel âge minimum pour louer ?</summary><p>21 ans pour les catégories économiques, 25 ans pour les berlines et SUV.</p></details><details><summary>Puis-je ajouter un conducteur ?</summary><p>Oui, 50 DH par jour pour un conducteur supplémentaire.</p></details></section>
+<footer><div class="w c"><div><b style="color:#fff;font-size:22px">rouli.cars</b><p>Loueur fictif créé pour une démonstration.</p></div><div><h4>Location</h4><a href="#">Courte durée</a><a href="#">Longue durée</a><a href="#">Utilitaires</a></div><div><h4>Agences</h4><a href="#">Aéroports</a><a href="#">Gares</a><a href="#">Centre-ville</a></div><div><h4>Aide</h4><a href="#">Conditions</a><a href="#">FAQ</a><a href="#">Contact</a></div></div><p data-dm-copy style="clear:both;margin:28px auto 0;padding:16px 20px 0;max-width:1200px;font-size:13px;line-height:1.5;text-align:center;opacity:.8;border-top:1px solid rgba(127,127,127,.25)">© 2026 Digital Motion</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const A=[["Aéroport Casablanca","Terminal 1 et 2","24h/24",1],["Aéroport Marrakech","Hall des arrivées","24h/24",1],["Aéroport Agadir","Hall des arrivées","7h–23h",1],["Aéroport Tanger","Hall des arrivées","7h–23h",1],["Gare Rabat-Agdal","Parking gare","8h–20h",0],["Gare Kénitra","Parking gare","8h–20h",0],["Casablanca Maârif","Bd Zerktouni","8h–20h",0],["Fès centre","Av. Hassan II","8h–20h",0]];
+$('dep').innerHTML=$('ret').innerHTML=A.map(a=>`<option>${a[0]}</option>`).join('');
+$('agg').innerHTML=A.map(a=>`<div class="agc"><b>${a[0]}</b><span>${a[1]} · ${a[2]}</span><br><i>${a[3]?'Aéroport':'Ville / gare'}</i></div>`).join('');
+$('diff').addEventListener('input',e=>$('retl').classList.toggle('off',!e.target.checked));
+const F=[["Économique","Citadine 3 portes","Citadine automatique ou similaire","car_city",4,2,"Automatique",249],["Confort","Berline premium","Grande berline ou similaire","car2",5,3,"Automatique",890],["SUV","SUV familial 7 places","Grand SUV ou similaire","car_suv",7,4,"Automatique",1150],["Premium","Break sportif","Break premium ou similaire","car_premium",5,4,"Automatique",1390],["4x4","Pick-up double cabine","Pick-up 4x4 ou similaire","car_pickup",5,3,"Manuelle",990],["Sport","Coupé sport","Coupé 2+2 ou similaire","car_sport",4,2,"Automatique",1690]];
+let cat='Tous';const cats=['Tous',...new Set(F.map(f=>f[0]))];
+const days=()=>{const n=Math.ceil((new Date($('d2').value)-new Date($('d1').value))/864e5);return n>0?n:1};
+const draw=()=>{$('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');const n=days();
+$('dur').textContent=`${n} jour${n>1?'s':''} de location · assurance de base incluse · tarifs d'exemple`;
+$('fg').innerHTML=F.filter(f=>cat==='Tous'||f[0]===cat).map(f=>`<div class="car"><span class="ct">${f[0]}</span><h3>${f[1]}</h3><span class="sim">${f[2]}</span><div class="ph"><img src="img/${f[3]}.jpg" alt="${f[1]}"></div><div class="sp"><span><b>${f[4]}</b> places</span><span><b>${f[5]}</b> valises</span><span><b>${f[6]}</b></span><span><b>Clim</b></span></div><div class="pr"><span><small>${f[7]} DH / jour</small><b>${(f[7]*n).toLocaleString('fr-FR')} DH</b></span><button class="btn pick" data-n="${f[1]}">Choisir</button></div></div>`).join('')};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw()}});
+const f=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,16)};
+const a=new Date();a.setDate(a.getDate()+3);a.setHours(10,0,0,0);const b=new Date(a);b.setDate(a.getDate()+4);
+if(!$('d1').value)$('d1').value=f(a);if(!$('d2').value)$('d2').value=f(b);
+['d1','d2'].forEach(i=>$(i).addEventListener('input',draw));
+$('bf').addEventListener('submit',e=>{e.preventDefault();draw();$('fleet').scrollIntoView({behavior:'smooth'})});
+const t=$('toast');document.addEventListener('click',e=>{const p=e.target.closest('.pick');if(!p)return;t.textContent=`${p.dataset.n} · départ ${$('dep').value} (démo)`;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

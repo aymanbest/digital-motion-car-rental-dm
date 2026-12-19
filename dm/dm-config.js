@@ -1,0 +1,1 @@
+window.DM_DEMO={"id":"car-rental-dm","name":"Rouli Cars","niche":{"en":"Car rental & auto","fr":"Location de voitures & auto","ar":"السيارات: كراء وبيع وصيانة"},"whatsapp":"212644490110","home":"https://www.digital-motion.ma/{lang}/work/#demos"};
